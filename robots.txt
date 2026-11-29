@@ -1,0 +1,4 @@
+# Pas de "Disallow" : les robots doivent pouvoir lire la balise noindex tant que le site est provisoire.
+User-agent: *
+Allow: /
+# Sitemap: https://VOTRE-DOMAINE/sitemap.xml   (optionnel pour une page unique)

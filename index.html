@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr. Médecin Y & Prise de rendez-vous</title>
+  <meta name="description" content="Portfolio du Dr. Médecin Y. : consultation, diagnostic, prévention et suivi des patients. Prenez rendez-vous en ligne.">
+
+  <!-- Politique de sécurité du contenu (CSP) : seules les ressources listées sont autorisées.
+       Elle est dupliquée dans _headers / vercel.json (avec frame-ancestors, impossible en <meta>). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- SEO. ⚠ « noindex » : à SUPPRIMER au lancement, une fois les contenus réels en place. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#dcebff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Dr. Médecin Y. — Médecin | Prise de rendez-vous">
+  <meta property="og:description" content="Portfolio du Dr. Médecin Y. : consultation, diagnostic, prévention et suivi des patients. Prenez rendez-vous en ligne.">
+
+
+  <!-- À ajouter une fois le domaine connu et une image 1200×630 prête :
+       <meta property="og:url" content="https://VOTRE-DOMAINE/">
+       <meta property="og:image" content="https://VOTRE-DOMAINE/assets/images/og-image.jpg"> -->
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <!-- Icônes : Font Awesome 6.5.1 Free, hébergé localement (aucune requête externe) -->
+  <link rel="stylesheet" href="assets/fonts/fontawesome/css/all.min.css">
+
+  <!-- Feuilles de style locales -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__bar glass">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+        <span class="brand__logo" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span>
+        <span class="brand__text">
+          <span class="brand__eyebrow">Cabinet médical</span>
+          <strong class="brand__name" data-bind="doctor.fullName">Dr. Médecin Y.</strong>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link is-active" href="#accueil">Accueil</a></li>
+          <li><a class="main-nav__link" href="#profil">Profil</a></li>
+          <li><a class="main-nav__link" href="#services">Services</a></li>
+          <li><a class="main-nav__link" href="#parcours">Parcours</a></li>
+          <li><a class="main-nav__link" href="#galerie">Galerie</a></li>
+          <li><a class="main-nav__link" href="#rendez-vous">Rendez-vous</a></li>
+        </ul>
+        <div class="main-nav__actions">
+          <a class="btn btn--primary btn--sm" href="#contact">Me contacter</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+
+    <!-- ============ HERO ============ -->
+
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <!-- Décor : tracé d'électrocardiogramme -->
+      <svg class="hero__ecg hero__ecg--left" viewBox="0 0 300 80" aria-hidden="true" focusable="false">
+        <polyline class="ecg-line" points="0,40 90,40 105,40 115,12 128,68 140,26 150,40 300,40"/>
+      </svg>
+      <svg class="hero__ecg hero__ecg--right" viewBox="0 0 160 200" aria-hidden="true" focusable="false">
+        <polyline class="ecg-line" points="160,100 120,100 108,100 98,40 86,160 74,70 66,100 0,100"/>
+      </svg>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <ul class="hero__badges">
+            <li class="badge"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span data-bind="doctor.title">Médecin généraliste</span></li>
+            <li class="badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span data-bind="doctor.registration">N° d'ordre : à renseigner</span></li>
+          </ul>
+
+          <h1 class="hero__title" id="hero-title" data-bind="doctor.fullName">Dr. Médecin Y.</h1>
+          <p class="hero__tagline" data-bind="doctor.tagline">Prenez rendez-vous et bénéficiez d'un suivi médical clair et attentif.</p>
+          <p class="hero__credentials" data-bind="doctor.credentials">Doctorat en Médecine • Spécialité à renseigner</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#rendez-vous">
+              <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Prendre rendez-vous
+            </a>
+            <a class="btn btn--glass" data-link="phone" href="#contact">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i> Appeler
+            </a>
+            <a class="btn btn--whatsapp" data-link="whatsapp" href="#contact" target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp (nouvel onglet)">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <ul class="hero__stats" data-verified-only hidden>
+            <li class="stat-card glass">
+              <span class="stat-card__icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+              <span class="stat-card__body">
+                <span class="stat-card__label" data-bind="stats.patients.label">Patients suivis</span>
+                <strong class="stat-card__value" data-bind="stats.patients.value">—</strong>
+              </span>
+            </li>
+            <li class="stat-card glass">
+              <span class="stat-card__icon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+              <span class="stat-card__body">
+                <span class="stat-card__label" data-bind="stats.experience.label">Expérience</span>
+                <strong class="stat-card__value" data-bind="stats.experience.value">—</strong>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="hero__visual glass">
+          <div class="hero__photo-wrap">
+            <img class="hero__photo"
+     src="assets/images/doctor-placeholder.jfif"
+     alt="Portrait du Dr. Médecin Y."
+     width="640"
+     height="560"
+     fetchpriority="high">
+            <div class="hero__experience" data-verified-only hidden>
+              <span class="hero__experience-label">Expérience</span>
+              <strong data-bind="stats.experience.badge">—</strong>
+            </div>
+            <figcaption class="hero__caption">
+              <strong class="hero__caption-title" data-bind="practice.name">Cabinet médical (à renseigner)</strong>
+              <span class="hero__caption-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-bind="practice.address">Abidjan, Côte d'Ivoire</span></span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ À PROPOS ============ -->
+
+    <section class="section" id="profil" aria-labelledby="about-title">
+      <div class="container about js-reveal">
+        <div class="about__visual">
+         <img class="about__photo"
+     src="assets/images/doctor-placeholder.jfif"
+     alt="Le Dr. Médecin Y. dans son environnement professionnel"
+     width="480"
+     height="480"
+     loading="lazy"
+     decoding="async">
+        </div>
+        <div class="about__text">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> À propos de moi</p>
+          <h2 class="section-title" id="about-title">Votre santé, ma priorité</h2>
+          <div class="about__paragraphs" data-render="about-paragraphs"></div>
+          <a class="btn btn--primary" href="#rendez-vous">Demander un rendez-vous</a>
+        </div>
+        <aside class="about__values glass panel" aria-label="Mes engagements envers les patients">
+          <ul class="values" data-render="values"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ DOMAINES D'INTERVENTION ============ -->
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container js-reveal">
+        <header class="section-head section-head--center">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mes domaines d'intervention</p>
+          <h2 class="section-title" id="services-title">Des soins complets pour votre bien-être</h2>
+        </header>
+        <ul class="services" data-render="services"></ul>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS & FORMATIONS ============ -->
+    <section class="section" id="parcours" aria-labelledby="career-title">
+      <div class="container split js-reveal">
+        <article class="glass panel" aria-labelledby="career-title">
+          <header class="section-head">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mon parcours professionnel</p>
+          <h2 class="section-title" id="career-title">Une expérience au service de votre santé</h2>
+        </header>
+          <ol class="timeline" data-render="experience"></ol>
+        </article>
+        <article class="glass panel" id="formations" aria-labelledby="education-title">
+          <header class="section-head">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mes formations et certifications</p>
+          <h2 class="section-title" id="education-title">Un parcours académique rigoureux</h2>
+        </header>
+          <ol class="timeline" data-render="education"></ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ COMPÉTENCES ============ -->
+
+    <section class="section" id="competences" aria-labelledby="skills-title">
+      <div class="container js-reveal">
+        <header class="section-head section-head--center">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mes compétences</p>
+          <h2 class="section-title" id="skills-title">Une expertise au service des patients</h2>
+        </header>
+        <div class="skills">
+          <div>
+            <h3 class="skills__group-title">Compétences professionnelles</h3>
+            <ul class="skills__grid" data-render="skills-professional"></ul>
+          </div>
+          <div>
+            <h3 class="skills__group-title">Qualités humaines</h3>
+            <ul class="skills__grid" data-render="skills-human"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIE ============ -->
+    <section class="section" id="galerie" aria-labelledby="gallery-title">
+      <div class="container js-reveal">
+        <header class="section-head section-head--center">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Galerie</p>
+          <h2 class="section-title" id="gallery-title">Une vision de mon engagement</h2>
+        </header>
+        <ul class="gallery" data-render="gallery"></ul>
+      </div>
+    </section>
+
+    <!-- ============ TÉMOIGNAGES ============ -->
+
+    <section class="section" id="temoignages" aria-labelledby="testimonials-title">
+      <div class="container testimonials js-reveal">
+        <div>
+          <header class="section-head">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Témoignages</p>
+          <h2 class="section-title" id="testimonials-title">Ils me font confiance</h2>
+        </header>
+          <div data-testimonials></div>
+        </div>
+        <div class="testimonials__art glass" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></div>
+      </div>
+    </section>
+
+    <!-- ============ RENDEZ-VOUS ============ -->
+
+    <section class="section" id="rendez-vous" aria-labelledby="appointment-title">
+      <div class="container appointment js-reveal">
+        <div class="appointment__intro">
+          <header class="section-head">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Prendre rendez-vous</p>
+          <h2 class="section-title" id="appointment-title">Demander un rendez-vous</h2>
+        </header>
+          <p>Laissez vos coordonnées : le cabinet vous recontactera pour proposer un créneau. Il s'agit d'une demande, <strong>pas d'une réservation confirmée</strong>.</p>
+          <ul class="notes">
+            <li><i class="fa-solid fa-lock" aria-hidden="true"></i> N'écrivez aucune information médicale dans ce formulaire.</li>
+            <li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> En cas d'urgence, contactez immédiatement les services d'urgence.</li>
+          </ul>
+        </div>
+
+        <!-- method="post" : sans JavaScript, les données ne finissent jamais dans l'URL -->
+        <form class="form glass panel" method="post" data-contact-form novalidate autocomplete="on">
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name">Nom complet</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-name">
+              <span class="field__error" id="e-name" data-error-for="name"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Téléphone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="e-phone">
+              <span class="field__error" id="e-phone" data-error-for="phone"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span class="field__optional">(facultatif)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email">
+            <span class="field__error" id="e-email" data-error-for="email"></span>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-reason">Motif général</label>
+              <select id="f-reason" name="reason" required aria-describedby="e-reason" data-render="reasons"></select>
+              <span class="field__error" id="e-reason" data-error-for="reason"></span>
+            </div>
+            <div class="field">
+              <label for="f-date">Date souhaitée <span class="field__optional">(facultatif)</span></label>
+              <input id="f-date" name="date" type="date" aria-describedby="e-date">
+              <span class="field__error" id="e-date" data-error-for="date"></span>
+            </div>
+          </div>
+          <!-- Champ piège anti-robot : invisible pour les humains, laissez-le vide -->
+          <div class="form__trap" aria-hidden="true">
+            <label for="f-website">Ne pas remplir</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field field--check">
+            <label class="check">
+              <input name="consent" type="checkbox" required aria-describedby="e-consent">
+              <span>J'accepte que ces informations soient utilisées uniquement pour répondre à ma demande.</span>
+            </label>
+            <span class="field__error" id="e-consent" data-error-for="consent"></span>
+          </div>
+          <button class="btn btn--primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Envoyer ma demande</span></button>
+          <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container js-reveal">
+        <header class="section-head section-head--center">
+          <p class="eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Coordonnées</p>
+          <h2 class="section-title" id="contact-title">Contactez-moi</h2>
+        </header>
+        <ul class="contact-grid">
+          <li class="contact-card glass">
+            <span class="contact-card__icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+            <div><p class="contact-card__label">Téléphone</p>
+              <a class="contact-card__value" data-link="phone" href="#contact"><span data-bind="contact.phone">À renseigner</span></a></div>
+          </li>
+          <li class="contact-card glass">
+            <span class="contact-card__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+            <div><p class="contact-card__label">WhatsApp</p>
+              <a class="contact-card__value" data-link="whatsapp" href="#contact" target="_blank" rel="noopener noreferrer"><span data-bind="contact.whatsapp">À renseigner</span></a></div>
+          </li>
+          <li class="contact-card glass">
+            <span class="contact-card__icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+            <div><p class="contact-card__label">Email</p>
+              <a class="contact-card__value" data-link="email" href="#contact"><span data-bind="contact.email">À renseigner</span></a></div>
+          </li>
+          <li class="contact-card glass">
+            <span class="contact-card__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+            <div><p class="contact-card__label">Localisation</p>
+              <p class="contact-card__value" data-bind="practice.address">Abidjan, Côte d'Ivoire</p></div>
+          </li>
+        </ul>
+        <div class="social" data-social-wrap hidden>
+          <p class="social__label">Suivez-moi</p>
+          <ul class="social__list" data-render="social"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__logo" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span>
+        <div><strong data-bind="doctor.fullName">Dr. Médecin Y.</strong><p>Médecin • Votre santé, ma priorité</p></div>
+      </div>
+      <nav class="site-footer__nav" aria-label="Navigation de pied de page">
+        <a href="#accueil">Accueil</a><a href="#profil">Profil</a><a href="#services">Services</a>
+        <a href="#parcours">Parcours</a><a href="#galerie">Galerie</a><a href="#rendez-vous">Rendez-vous</a><a href="#contact">Contact</a>
+      </nav>
+      <p class="site-footer__contact">
+        <a data-link="phone" href="#contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-bind="contact.phone">Téléphone à renseigner</span></a>
+        <a data-link="email" href="#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> <span data-bind="contact.email">Email à renseigner</span></a>
+      </p>
+    </div>
+    <div class="container site-footer__legal">
+      <p>© <span data-current-year>2026</span> <span data-bind="doctor.fullName">Dr. Médecin Y.</span>. Tous droits réservés.</p>
+      <p><i class="fa-solid fa-lock" aria-hidden="true"></i> Confidentialité : les informations envoyées via le formulaire servent uniquement à répondre à votre demande. Ce site n'utilise ni cookie ni traceur et ne doit pas servir à transmettre des informations médicales.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Retour en haut de la page"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+
+  <!-- Agrandissement des images de la galerie -->
+  <dialog class="lightbox" data-lightbox aria-label="Image agrandie">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <button class="lightbox__nav" type="button" data-lightbox-prev aria-label="Image précédente"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" data-lightbox-img alt="">
+      <figcaption data-lightbox-caption></figcaption>
+    </figure>
+    <button class="lightbox__nav" type="button" data-lightbox-next aria-label="Image suivante"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  </dialog>
+<!-- Scripts : ordre important (données → modules → démarrage) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/testimonials.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
