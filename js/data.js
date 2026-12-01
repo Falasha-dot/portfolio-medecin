@@ -36,7 +36,7 @@ const SITE_DATA = Object.freeze({
   /* Coordonnées : laissez "" tant qu'elles ne sont pas confirmées. */
   contact: {
     phone: "",                              // ex. "+225 07 00 00 00 00"
-    whatsapp: "",                           // ex. "+225 07 00 00 00 00"
+    whatsapp: "+225 0789186022",                           // ex. "+225 07 00 00 00 00"
     email: "",                              // ex. "contact@exemple.ci"
     whatsappMessage: "Bonjour, je souhaite demander un rendez-vous.",
     formEndpoint: ""                        // ex. "https://formspree.io/f/xxxxxxxx" (voir README)

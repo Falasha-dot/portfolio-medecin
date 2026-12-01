@@ -93,7 +93,7 @@
     }, [icon(item.icon)]);
     return el("li", {}, [link]);
   }
-
+  
   function reasonOptions(reasons) {
     const placeholder = el("option", { text: "Choisir un motif", attrs: { value: "", disabled: "", selected: "" } });
     return [placeholder, ...reasons.map((reason) => el("option", { text: reason.label, attrs: { value: reason.value } }))];
